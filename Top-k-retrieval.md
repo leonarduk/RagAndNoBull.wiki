@@ -2,6 +2,36 @@
 
 Top-k retrieval is the "R" in RAG: you give it a question, and it returns the passages from the indexed pages that best match. It doesn't write answers yet.
 
+## What "top-k" means
+
+Every chunk gets a score for how closely it matches the question. Top-k means "keep the `k` highest-scoring chunks", where `k` is a number you choose. With `k = 5`, you always get the best five, whether they are excellent matches or poor ones.
+
+Choosing `k` is a trade-off:
+
+- **Too small:** the passage you need may be just below the cut. Questions that need several passages suffer most.
+- **Too large:** the answer model gets more irrelevant text, which costs more and can distract it.
+
+## Alternatives
+
+Some of these replace top-k. Others change how chunks are scored, or run before or after it, so they can be combined.
+
+| Approach | How it works | Good for | Drawback |
+|---|---|---|---|
+| **Top-k** (used here) | Keep the `k` best scores | Simple, predictable size, easy to measure | Returns results even when nothing is relevant |
+| **Score threshold** | Keep every chunk above a set score | Can return nothing, which helps with refusals | The right cut-off depends on the embedding model and is hard to choose |
+| **Token budget** | Add chunks, best first, until a text limit is reached | Controls cost when chunks vary in size | Still returns poor matches |
+| **Keyword search** (such as BM25) | Score by matching words, giving rare words more weight | Exact names, codes and numbers | Misses different wording for the same thing |
+| **Hybrid search** | Combine keyword and embedding rankings | Questions that mix exact terms and general meaning | More parts to build and tune |
+| **Reranking** | Fetch more chunks, such as 20, then reorder them with a slower, more accurate model | Finding the right chunk when it ranks too low | Slower, and needs another model |
+| **Diversity selection** (such as MMR) | Prefer chunks that match but don't repeat each other | Near-identical pages, and questions needing several sources | Can drop a useful chunk for being similar to another |
+| **Metadata filters** | Search only some sources, such as the Portugal pages | Questions with a clear scope | Hides the answer if the filter is wrong |
+
+### Why this project starts with top-k
+
+It is the simplest baseline, so later changes can be measured against it. Hybrid search and reranking are possible later experiments, and each should earn its place by improving the eval.
+
+A threshold alone looks unlikely to handle refusals. In a first debug run with `nomic-embed-text`, a question the sources can't answer had a best score of 0.747, higher than the 0.730 for one they can.
+
 ## Try it
 
 Search needs an index, so download and ingest the pages first. The default setup also needs `config.yaml` (copied from `config.example.yaml`) and Ollama running with `nomic-embed-text`.
