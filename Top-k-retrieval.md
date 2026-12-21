@@ -70,4 +70,4 @@ Add `-k 3` to change how many results you get. To try it without a model server,
 
 - `search` doesn't print the licence or page position, although `retrieve()` returns both.
 - An index missing some source details would fail with a raw Python error instead of a helpful message. Indexes built with the current code include them all.
-- Retrieval quality isn't measured yet. That needs the retrieval eval and verified golden answers.
+- There is no official quality score yet. The [[Retrieval eval]] can measure it once the golden answers are verified.
