@@ -1,4 +1,4 @@
-> **Status, 21 December 2026:** this describes [PR 42](https://github.com/leonarduk/RagAndNoBull/pull/42), which is open and not yet merged into `main`.
+> Added in [PR 42](https://github.com/leonarduk/RagAndNoBull/pull/42), merged on 21 December 2026.
 
 The `ask` command answers a question in a few sentences, using only the indexed pages, and shows which pages it used. It builds on [[Top-k retrieval]], which finds the passages the answer is written from.
 

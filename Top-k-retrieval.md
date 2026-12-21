@@ -1,6 +1,6 @@
 > Added in [PR 27](https://github.com/leonarduk/RagAndNoBull/pull/27), merged on 21 December 2026.
 
-Top-k retrieval is the "R" in RAG: you give it a question, and it returns the passages from the indexed pages that best match. It doesn't write answers yet.
+Top-k retrieval is the "R" in RAG: you give it a question, and it returns the passages from the indexed pages that best match. [[Cited answers]] are then written from them.
 
 ## What "top-k" means
 
