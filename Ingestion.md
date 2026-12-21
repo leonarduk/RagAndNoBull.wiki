@@ -1,0 +1,82 @@
+Ingestion turns public web pages into an index that can be searched by meaning. It runs before any question is asked, and [[Top-k retrieval]] then searches the result.
+
+```
+sources.yaml → download → plain text → chunks → vectors → SQLite index
+```
+
+## Try it
+
+You need `config.yaml` (copied from `config.example.yaml`) and Ollama running with `nomic-embed-text`.
+
+```
+python -m app fetch travel
+python -m app snapshot travel --check
+python -m app ingest travel
+```
+
+To try it without a model server, add `--embedder hash` to `ingest`. That builds a separate, much cruder index for dry runs.
+
+## Step by step
+
+### 1. List the sources
+
+Each topic has its own folder, called a corpus, such as `travel/`. Its `sources.yaml` lists every page with an id, title, URL and licence. Only listed pages are ever used.
+
+### 2. Download the pages (`fetch`)
+
+Each page is saved as it was received, with a small file recording its URL, retrieval date and checksum. The retrieval date is the one answers will cite.
+
+- Pages already downloaded are skipped. `--refresh` downloads them again and archives the old copy.
+- Downloads stay on your machine, in the git-ignored `data/` folder. The repo holds only the URLs.
+
+### 3. Check the snapshot (`snapshot`)
+
+Web pages change, so `snapshot.json` records the checksum of every download. `--check` tells you whether your copies are the ones the published results were measured on. Without `--check`, the command records your current downloads as the new snapshot.
+
+### 4. Convert to plain text
+
+`ingest` starts here. For web pages, it keeps the main content and drops menus, headers, footers, forms and scripts. Some structure is kept as simple marks: headings become `#` lines, list items start with `- `, and table cells are joined with ` | `. PDFs also work, with the optional `pdf` extra.
+
+### 5. Split into chunks
+
+The text is cut into chunks of up to 800 characters, each overlapping the one before by about 100.
+
+- **Why split?** A whole page covers too many topics for one vector to describe well, and an answer should cite a specific passage.
+- **Why overlap?** So a sentence at a boundary is less likely to be cut in half.
+- Cuts are made at spaces, so words stay whole.
+- Each chunk remembers its start and end position in the page. The [[Retrieval eval]] uses this to check which passages were found.
+
+### 6. Turn chunks into vectors
+
+An embedding model turns each chunk into a list of numbers that represents its meaning, so text about similar things gets similar numbers. The default, `nomic-embed-text`, expects a label on its input, so chunks are sent as `search_document: ...` and questions as `search_query: ...`.
+
+### 7. Store them
+
+Each chunk goes into a SQLite file with its vector, title, URL, licence, retrieval date, position and the checksum of its page. The 15 travel pages make 442 chunks, and about two thirds of those come from two long Wikivoyage guides.
+
+## Design choices
+
+- **Safe to run again.** Each page's old chunks are replaced, not duplicated. If embedding fails, the page's existing chunks are left as they were.
+- **One bad page doesn't stop the rest.** A page that is missing or has no text is reported, and the others are still indexed.
+- **One model per index.** The index records which embedding model built it, and refuses to open with another, because their vectors can't be compared.
+- **Little code, few dependencies.** Downloading and HTML conversion use only Python's standard library, and there is no RAG framework.
+
+## Known gaps
+
+- **Fixed-size chunks ignore meaning.** A rule can still be split across two chunks. Testing other sizes is a planned experiment.
+- **Only the chunk's own text is embedded.** The page title isn't included, so near-identical rules for Spain and Portugal can be hard to tell apart. Adding the title is the first planned experiment.
+- **Pages built by scripts don't work.** If the content only appears after JavaScript runs, there is little or no text to index.
+- **Removed sources stay in the index.** Deleting a page from `sources.yaml` doesn't delete its chunks. Delete the index file and ingest again.
+
+## Where the code is
+
+| File | Job |
+|---|---|
+| `app/sources.py` | Reads and checks `sources.yaml` |
+| `app/fetch.py` | Downloads and archives pages |
+| `app/snapshot.py` | Records and checks checksums |
+| `app/documents.py` | Converts pages to text |
+| `app/chunking.py` | Splits text into chunks |
+| `app/providers.py` | Calls the embedding model |
+| `app/store.py` | Saves and searches the index |
+| `app/ingest.py` | Runs steps 4 to 7 |
