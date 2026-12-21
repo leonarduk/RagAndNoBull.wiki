@@ -70,4 +70,4 @@ Add `-k 3` to change how many results you get. To try it without a model server,
 
 - `search` doesn't print the licence or page position, although `retrieve()` returns both.
 - An index missing some source details would fail with a raw Python error instead of a helpful message. Indexes built with the current code include them all.
-- There is no official quality score yet. The [[Retrieval eval]] can measure it once the golden answers are verified.
+- With the default five chunks, some questions that need several passages get only part of them. See the [[Retrieval eval]] and the [results in the README](https://github.com/leonarduk/RagAndNoBull#results).

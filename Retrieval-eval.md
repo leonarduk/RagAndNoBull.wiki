@@ -12,6 +12,10 @@ python -m evals travel
 
 Without a verified question it stops with an error. To try it anyway, add `--include-unverified`: the output is marked as a debug run, and its numbers shouldn't be published.
 
+## First result
+
+The first baseline covers 15 verified questions. With the top 5 chunks, search found every needed passage for 12 of them (95% interval 55-93%), and with the top 10, for 14 (70-99%). See the [results in the README](https://github.com/leonarduk/RagAndNoBull#results) for the full table and its limits.
+
 ## How it works
 
 The golden set (`travel/golden.csv`) lists questions along with the exact passages that answer them. For each question, the eval:
@@ -56,6 +60,5 @@ The golden set (`travel/golden.csv`) lists questions along with the exact passag
 
 ## Not covered yet
 
-- **A baseline:** no official scores exist until the golden answers have been checked by hand.
 - **Answers and refusals:** their evals are planned for later sessions.
 - **Comparing two runs:** each question's result is saved, so this can be added later.
