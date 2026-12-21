@@ -1,4 +1,4 @@
-> **Status, 21 December 2026:** this describes [PR 27](https://github.com/leonarduk/RagAndNoBull/pull/27), which is open and not yet merged into `main`.
+> Added in [PR 27](https://github.com/leonarduk/RagAndNoBull/pull/27), merged on 21 December 2026.
 
 Top-k retrieval is the "R" in RAG: you give it a question, and it returns the passages from the indexed pages that best match. It doesn't write answers yet.
 
