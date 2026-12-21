@@ -22,18 +22,21 @@ Sources:
 
 ## How it works
 
+Questions that need live data are refused first, as described in [[Refusals]]. For the rest:
+
 1. **Find the passages.** Retrieval returns the 10 chunks closest to the question. `-k` changes how many.
 2. **Number them.** Each chunk is given to the model as a numbered source, with its title and retrieval date.
 3. **Ask the model.** Its instructions are to use only those sources, cite one for every sentence, include any conditions, and say so if the sources don't cover the question.
 4. **Check the reply.** The code looks at the citations before showing anything.
 5. **Print the answer** with the sources it cited.
 
-## The three outcomes
+## The possible outcomes
 
 | Outcome | When | What you see |
 |---|---|---|
 | **Answered** | The reply cites at least one source, and only sources it was given | The answer and its sources |
-| **Not covered** | The model says the sources don't contain the answer | "Not covered" |
+| **Live data** | The answer depends on a specific day or current conditions (see [[Refusals]]) | "Not answered", and where to look instead |
+| **Not covered** | No indexed passage is close enough, or the model says the sources don't contain the answer | "Not covered" |
 | **Rejected** | The reply is empty, cites nothing, or cites a source that doesn't exist | An error saying why, without the reply |
 
 A reply cut off by the model's token limit is also an error, because the missing part could be an important condition.
@@ -59,7 +62,6 @@ So treat answers as drafts and open the source before relying on one, especially
 
 ## Not built yet
 
-- **Refusal layers:** spotting questions that need live data, such as tomorrow's ticket price, before asking the model. A relevance check is also planned.
 - **Answer evals:** measuring whether sources support the answers, and how often questions are wrongly answered or refused. No answer scores exist yet.
 - **A web endpoint:** `ask` works only from the command line for now.
 
