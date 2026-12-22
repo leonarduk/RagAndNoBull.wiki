@@ -38,6 +38,7 @@ Questions that need live data are refused first, as described in [[Refusals]]. F
 | **Live data** | The answer depends on a specific day or current conditions (see [[Refusals]]) | "Not answered", and where to look instead |
 | **Not covered** | No indexed passage is close enough, or the model says the sources don't contain the answer | "Not covered" |
 | **Rejected** | The reply is empty, cites nothing, or cites a source that doesn't exist | An error saying why, without the reply |
+| **Blocked** | The search found text that must stay on this computer, and the answer model is hosted (see [[Ingestion]]) | An error naming the source, and advice to use a local model |
 
 A reply cut off by the model's token limit is also an error, because the missing part could be an important condition.
 
@@ -73,7 +74,7 @@ The reply is JSON:
 
 | Field | Contents |
 |---|---|
-| `status` | `answered`, `live_data`, `not_covered` or `rejected`, as in the table above |
+| `status` | `answered`, `live_data`, `not_covered`, `rejected` or `blocked`, as in the table above |
 | `answer` | The answer, or empty unless the status is `answered` |
 | `message` | A warning, or the reason there is no answer |
 | `sources` | Each citation's title, link, licence, retrieval date and a snippet |
