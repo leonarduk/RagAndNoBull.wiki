@@ -6,7 +6,7 @@ sources.yaml → download → plain text → chunks → vectors → SQLite index
 
 ## Try it
 
-You need `config.yaml` (copied from `config.example.yaml`) and Ollama running with `nomic-embed-text`.
+You need `config.yaml` (copied from `config.example.yaml`) and Ollama running with `nomic-embed-text`, [explained below](#the-embedding-model-nomic-embed-text).
 
 ```
 python -m app fetch travel
@@ -49,6 +49,20 @@ The text is cut into chunks of up to 800 characters, each overlapping the one be
 ### 6. Turn chunks into vectors
 
 An embedding model turns each chunk into a list of numbers that represents its meaning, so text about similar things gets similar numbers. [[The maths]] shows how two of these are compared. The default, `nomic-embed-text`, expects a label on its input, so chunks are sent as `search_document: ...` and questions as `search_query: ...`.
+
+#### The embedding model: nomic-embed-text
+
+```
+ollama pull nomic-embed-text
+```
+
+This downloads the model to your computer, once per machine. [Ollama](https://ollama.com) then runs it for you.
+
+- **What it does:** turns a piece of text into 768 numbers. It can't write anything, so answers come from a second model, described in [[Cited answers]].
+- **When it runs:** on every chunk during `ingest`, and on your question each time you use `search` or `ask`.
+- **Size and cost:** a 274 MB download, free to use (Apache 2.0 licence), and small next to the answer model.
+- **Privacy:** it runs locally, so nothing is sent to a hosted service.
+- **Using another one:** change the model name and its labels under `embed` in `config.yaml`, then build a new index. Vectors from two models can't be compared, and the relevance cut-off in [[Refusals]] has to be measured again.
 
 ### 7. Store them
 
