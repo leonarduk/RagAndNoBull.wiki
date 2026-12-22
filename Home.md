@@ -14,13 +14,13 @@ RAG stands for retrieval-augmented generation: find the relevant passages first,
 
 ## How well it works
 
-First results, from 21 December 2026:
+Results from 22 December 2026, on 38 development questions:
 
 | Test | Result |
 |---|---|
-| Search found every passage needed, in the top 10 | 14 of 15 questions |
-| Refused a question it should refuse | 4 of 5 |
-| Wrongly refused a question it could answer | 0 of 15 |
+| Search found every passage needed, in the top 10 | 28 of 29 questions |
+| Refused a question it should refuse | 7 of 9 |
+| Wrongly refused a question it could answer | 1 of 29 |
 
 These are small samples, so treat them as a starting point. **Whether the answers themselves are right isn't measured yet**, so open the source before relying on one. The [README](https://github.com/leonarduk/RagAndNoBull#results) has the full results.
 

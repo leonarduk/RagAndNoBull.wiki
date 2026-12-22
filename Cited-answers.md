@@ -90,7 +90,7 @@ Added in [PR 69](https://github.com/leonarduk/RagAndNoBull/pull/69).
 - **The model writes only the answer and the source numbers.** Titles, links, licences and dates come from the index, so it can't invent them.
 - **"Not covered" always wins.** If a reply contains the not-covered marker along with other text, it is treated as not covered. A hedged answer isn't a supported one.
 - **Pages are information, not instructions.** The model is told to ignore any instructions inside a page. That lowers the risk of a page steering the answer, but doesn't remove it.
-- **Ten chunks, not five.** The [[Retrieval eval]] found every needed passage for 14 of 15 questions with ten, and 12 with five. That difference is small, so it is a starting point to test.
+- **Ten chunks, not five.** The [[Retrieval eval]] found every needed passage for 28 of 29 questions with ten, and 24 with five. That difference is small, so it is a starting point to test.
 - **The model is a setting.** Any server with an OpenAI-compatible API can be used by editing `config.yaml`.
 
 ## What the checks don't prove

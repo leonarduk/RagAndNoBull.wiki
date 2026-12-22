@@ -42,17 +42,19 @@ Take 20 questions, of which 5 should be refused:
 
 The first has perfect recall and is useless. The second never annoys anyone and makes things up.
 
-## First result
+## Results
 
-Measured on 21 December 2026 with 20 verified questions:
-
-| Measure | Result | 95% interval |
+| Measure | Run 0, 20 questions, 21 December 2026 | Current, 38 questions, 22 December 2026 |
 |---|---|---|
-| Refused, of those that should be | 4/5 | 38-96% |
-| Correct refusals, of all refusals | 4/4 | 51-100% |
-| Wrongly refused, of those with an answer | 0/15 | 0-20% |
+| Refused, of those that should be | 4/5 (38-96%) | 7/9 (45-94%) |
+| Correct refusals, of all refusals | 4/4 (51-100%) | 7/8 (53-98%) |
+| Wrongly refused, of those with an answer | 0/15 (0-20%) | 1/29 (1-17%) |
 
-The miss was Q16, about whether a mixed UK and EU group can all use the EU passport lane. The sources don't say, but the model answered.
+The ranges are 95% intervals. All 20 questions from run 0 had the same outcome in the current run. It got three wrong:
+
+- **Q16, answered but should be refused:** can a mixed UK and EU group all use the EU passport lane? The sources don't say.
+- **Q9, answered but should be refused:** what can you claim for a suitcase lost on a Renfe train? The model gave the EU amounts for registered luggage, but the sources don't say whether they apply on Renfe trains.
+- **Q20, refused but should be answered:** do Madeira and the Azores have different entry rules?
 
 The intervals are wide because there are few questions. [[The maths]] explains how they are worked out.
 
@@ -66,7 +68,7 @@ The intervals are wide because there are few questions. [[The maths]] explains h
 ## Known limits
 
 - **The result is probably flattering.** The word list and the relevance cut-off were set with these questions in view. New, held-out questions will be a fairer test.
-- **Few hard cases.** Three of the five questions that should be refused are caught by the simple live-data word check.
+- **Few hard cases.** Four of the nine questions that should be refused are caught by the simple live-data word check.
 - **It can't spot a wrong answer.** That needs the answer evals, which aren't built yet.
 
 ## Where the code is

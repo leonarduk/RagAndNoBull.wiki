@@ -12,9 +12,14 @@ python -m evals travel
 
 Without a verified question it stops with an error. To try it anyway, add `--include-unverified`: the output is marked as a debug run, and its numbers shouldn't be published.
 
-## First result
+## Results
 
-The first baseline covers 15 verified questions. With the top 5 chunks, search found every needed passage for 12 of them (95% interval 55-93%), and with the top 10, for 14 (70-99%). See the [results in the README](https://github.com/leonarduk/RagAndNoBull#results) for the full table and its limits.
+| Every needed passage found | Run 0, 21 December 2026 | Current, 22 December 2026 |
+|---|---|---|
+| Top 5 chunks | 12/15 (55-93%) | 24/29 (65-92%) |
+| Top 10 chunks | 14/15 (70-99%) | 28/29 (83-99%) |
+
+The ranges are 95% intervals. The current run adds 14 questions, and the first 15 got the same ranks as before. All five misses at 5 chunks need more than one passage. See the [results in the README](https://github.com/leonarduk/RagAndNoBull#results) for the full table and its limits.
 
 ## How it works
 
