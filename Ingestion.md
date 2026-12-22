@@ -66,7 +66,7 @@ This downloads the model to your computer, once per machine. [Ollama](https://ol
 
 ### 7. Store them
 
-Each chunk goes into a SQLite file with its vector, title, URL, licence, retrieval date, position and the checksum of its page. The 15 travel pages make 442 chunks, and about two thirds of those come from two long Wikivoyage guides.
+Each chunk becomes one row in a SQLite file on your computer, `data/travel/index.sqlite`. Git ignores that folder, so the index never goes to GitHub. The row holds the chunk's text, its vector, title, URL, licence, retrieval date, position and the checksum of its page. The 15 travel pages make 442 chunks, and about two thirds of those come from two long Wikivoyage guides.
 
 ## Design choices
 
