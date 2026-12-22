@@ -64,5 +64,6 @@ python -m app ask travel "At what amount must cash be declared when entering Spa
 
 **Reference**
 - [[The maths]]: cosine similarity and confidence intervals, with worked examples
+- [[Attention]]: how the answer model reads the passages, and why more of them cost more
 - [Decisions](https://github.com/leonarduk/RagAndNoBull/blob/main/DECISIONS.md): what was chosen, and why
 - [Plan](https://github.com/leonarduk/RagAndNoBull/blob/main/PLAN.md): what is built, and what comes next
