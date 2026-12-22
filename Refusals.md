@@ -13,6 +13,17 @@ python -m app ask travel "What is the capital of Mongolia?"
 
 The first is refused as live data, with advice on where to look. The second gets "Not covered".
 
+## Why was my question refused?
+
+List your recent questions, then add an id from the list:
+
+```
+python -m app traces travel
+python -m app traces travel 26de53c8
+```
+
+The reason comes first. For a relevance refusal, it gives the best score and the score needed. For live data, it can't yet say which rule matched. [[Tracing]] explains the rest.
+
 ## The three steps
 
 | Step | Question it asks | If it fails |
@@ -76,4 +87,5 @@ In the first test, it refused 4 of the 5 questions it should have, and wrongly r
 | `app/live_data.py` | The live-data check |
 | `travel/settings.yaml` | The travel word lists and message |
 | `app/answer.py` | Runs the three steps in order |
+| `app/trace_text.py` | Explains a refusal, for the `traces` command |
 | `config.example.yaml` | The `min_score` setting |

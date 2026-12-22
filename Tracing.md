@@ -73,33 +73,53 @@ The planned audit trail will do the opposite. It records who allowed an action, 
 
 OpenTelemetry makes the spans. The part that saves them is ours, about 100 lines, because that is where the privacy rule lives. Nothing is sent anywhere.
 
+## Reading a trace
+
+> Added in [PR 193](https://github.com/leonarduk/RagAndNoBull/pull/193).
+
+List the recent ones, then add an id from the list. Its first few characters are enough:
+
+```
+python -m app traces travel
+python -m app traces travel 26de53c8
+```
+
+The question isn't in the list, because it was never saved. Recognise yours by its time, the command used and the question's length.
+
+The reason comes first, in plain words. This example is invented:
+
+```
+Outcome: refused: best score 0.58, needed 0.65
+Refused before asking the model: the best chunk scored 0.58, and at least 0.65 was needed.
+
+Steps
+  live_data  0.4 ms   does it need live information? no
+  embed      61.0 ms  turned the question into a vector with nomic-embed-text
+  search     9.2 ms   searched the index (vector)
+  relevance  0.1 ms   is the best chunk close enough? no: refused here
+```
+
+**Some reasons were never saved.** The trace can't say which live-data rule matched, which source blocked a question, or what was wrong with a citation. The command says so instead of guessing.
+
+**Reading changes nothing.** The file is opened read-only, so looking at old traces can't alter or delete them.
+
 ## What it costs
 
 Tracing adds about **12 ms** to a question, against several seconds for the model. That is the median of 190 pairs, each asking the same question with and without tracing, using a fake model. A real model's own variation would have hidden so small a difference.
 
 ## Try it
 
-There is no command to read a trace yet, so this prints the latest one. Run it from the project folder after asking a question:
+**Predict first, then try:** ask "Are there any seats left on tomorrow's train to Seville?" How many steps will its trace have, and how many chunks? Then find it with `python -m app traces travel` and check.
 
-```python
-import json, sqlite3
-from app.trace import TraceStore
+## Files to read
 
-path = "data/travel/traces.sqlite"
-db = sqlite3.connect(path)
-[latest] = db.execute("SELECT trace_id FROM traces ORDER BY started_at DESC LIMIT 1").fetchone()
-db.close()
-print(json.dumps(TraceStore(path).read(latest), indent=1))
-```
-
-**Predict first, then try:** ask "Are there any seats left on tomorrow's train to Seville?" How many steps will its trace have, and how many chunks?
-
-## One file to read
-
-[`app/trace.py`](https://github.com/leonarduk/RagAndNoBull/blob/main/app/trace.py). Start with the three lists of fields near the top, then `_allowed()`, which drops everything else.
+- [`app/trace.py`](https://github.com/leonarduk/RagAndNoBull/blob/main/app/trace.py) saves the traces. Start with the three lists of fields near the top, then `_allowed()`, which drops everything else.
+- [`app/trace_text.py`](https://github.com/leonarduk/RagAndNoBull/blob/main/app/trace_text.py) explains them. Read `_outcome()`: it works out the reason from the status and the steps that ran.
 
 ## Check your understanding
 
 1. A question was refused, and its trace ends at `relevance`. What do you know about the model's part in that refusal?
-2. Why save a checksum of the page as well as the chunk's position in it?
-3. A failed trace only prints a warning, but a failed audit record must stop the action. Why the difference?
+2. Two questions were both refused as "not covered". How can you tell from the steps which one the model refused?
+3. Why does the command say that it doesn't know which live-data rule matched, instead of working it out again from the rules?
+4. Why save a checksum of the page as well as the chunk's position in it?
+5. A failed trace only prints a warning, but a failed audit record must stop the action. Why the difference?
