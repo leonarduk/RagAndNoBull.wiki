@@ -32,7 +32,7 @@ The golden set (`travel/golden.csv`) lists questions along with the exact passag
 |---|---|---|
 | **Recall@k** | Average share of the needed passages found in the top `k` | 0.5 at 5, 1.0 at 10 |
 | **Every passage found** | How many questions got everything they need in the top `k` | Not at 5, yes at 10 |
-| **95% interval** | The uncertainty in that count (Wilson interval). With few questions it is wide, so small differences between runs mean little | |
+| **95% interval** | The uncertainty in that count (a Wilson interval, explained in [[The maths]]). With few questions it is wide, so small differences between runs mean little | |
 | **MRR** (mean reciprocal rank) | How early the first complete passage appears: rank 1 scores 1, rank 2 scores 0.5, rank 4 scores 0.25, averaged over all questions | 0.5 |
 
 "Every passage found" is the strictest: half the evidence is often not enough for a correct answer.
@@ -60,5 +60,5 @@ The golden set (`travel/golden.csv`) lists questions along with the exact passag
 
 ## Not covered yet
 
-- **Answers and refusals:** their evals are planned for later sessions.
+- **Answers:** nothing measures yet whether the written answers are right. Refusals have their own test, the [[Refusal eval]].
 - **Comparing two runs:** each question's result is saved, so this can be added later.

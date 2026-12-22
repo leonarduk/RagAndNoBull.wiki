@@ -63,7 +63,11 @@ It comes from a small sample, and it only makes sense for this embedding model. 
 - **Near-misses get past the cut-off.** "How much luggage can I take on Eurostar?" scores 0.787, because the documents cover luggage and trains, just not Eurostar. Only the model can decline these, and it doesn't always do it cleanly.
 - **The model sometimes gets it wrong.** In a hand-read trial, it answered "No" to a question about passport lanes that the sources don't cover. It also declined one about Madeira and the Azores that they do help with.
 - **Word lists miss things.** "Is my flight to Faro delayed?" got past the check, and the model then declined it.
-- **Not measured yet.** The refusal eval comes next. It will count both unanswerable questions that get answered and answerable ones that get refused.
+- **Small differences in wording matter.** "Seats left tomorrow" counts as live, but "Are there seats on the 9am train tomorrow?" doesn't. The model declined that one too, but without the advice on where to look.
+
+## How well it works
+
+In the first test, it refused 4 of the 5 questions it should have, and wrongly refused none of the 15 it could answer. That is a small sample. The [[Refusal eval]] explains the scores and their limits.
 
 ## Where the code is
 

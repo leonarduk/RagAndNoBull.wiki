@@ -47,7 +47,7 @@ Add `-k 3` to change how many results you get. To try it without a model server,
 ## How a search works
 
 1. **Embed the question.** The question becomes a vector, using the same model that indexed the pages.
-2. **Compare it with every chunk.** The SQLite store scores each chunk by cosine similarity. The travel pages make 442 chunks, so checking them all is fast enough.
+2. **Compare it with every chunk.** The SQLite store scores each chunk by cosine similarity, explained in [[The maths]]. The travel pages make 442 chunks, so checking them all is fast enough.
 3. **Return the best `k`.** The default is five, ranked, each with its score and source details.
 
 ## What changed
@@ -62,7 +62,7 @@ Add `-k 3` to change how many results you get. To try it without a model server,
 
 ## Design choices
 
-- **It always returns something, even for a poor match.** Deciding that nothing is relevant enough is left to the refusal step, planned for Session 4. Until then, "What time is the first train tomorrow?" still gets five results.
+- **It always returns something, even for a poor match.** `search` gives five results even for "What time is the first train tomorrow?". Deciding that nothing is relevant enough is left to `ask`, as described in [[Refusals]].
 - **It stops with a clear error when a search can't work.** That covers an empty question, a missing or empty index, and an index built with a different model. Scores from different models can't be compared.
 - **Scores are for ranking, not confidence.** A score of 0.75 doesn't mean "75% likely to be right".
 

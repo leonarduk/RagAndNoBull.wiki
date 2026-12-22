@@ -25,7 +25,7 @@ Sources:
 Questions that need live data are refused first, as described in [[Refusals]]. For the rest:
 
 1. **Find the passages.** Retrieval returns the 10 chunks closest to the question. `-k` changes how many.
-2. **Number them.** Each chunk is given to the model as a numbered source, with its title and retrieval date.
+2. **Number them.** Each chunk is given to the model as a numbered source, with its title and retrieval date. Community-written sources go last and are labelled.
 3. **Ask the model.** Its instructions are to use only those sources, cite one for every sentence, include any conditions, and say so if the sources don't cover the question.
 4. **Check the reply.** The code looks at the citations before showing anything.
 5. **Print the answer** with the sources it cited.
@@ -40,6 +40,50 @@ Questions that need live data are refused first, as described in [[Refusals]]. F
 | **Rejected** | The reply is empty, cites nothing, or cites a source that doesn't exist | An error saying why, without the reply |
 
 A reply cut off by the model's token limit is also an error, because the missing part could be an important condition.
+
+## When sources disagree
+
+Official pages and Wikivoyage sometimes give different rules. For example, GOV.UK says a UK passport must be valid for at least 3 months after you leave the Schengen area. Wikivoyage says some visitors only need one valid for their stay.
+
+**Official sources win.** They set or publish the rules, while anyone can edit Wikivoyage. The system handles this in three ways:
+
+1. **Order and labels.** Sources marked `community: true` in `sources.yaml` are listed last and labelled "community-written", because the model tends to lead with what it reads first.
+2. **An instruction.** The model is told to follow the other source and say that they differ.
+3. **A warning the model can't skip.** If an answer cites both kinds, the code adds a note saying which citations are community-written and to follow the others.
+
+The first two only influence the model, so the third is there for when they fail. In a hand-read trial of five conflict questions, four answers led with the official rule. The fifth led with Wikivoyage, but showed the warning.
+
+Added in [PR 63](https://github.com/leonarduk/RagAndNoBull/pull/63).
+
+## Ask over HTTP
+
+Other programs can ask questions too. Start the server:
+
+```
+python -m app serve travel
+```
+
+Then send a question from another terminal. In PowerShell:
+
+```powershell
+Invoke-RestMethod http://127.0.0.1:8000/ask -Method Post -ContentType application/json -Body '{"question": "At what amount must cash be declared when entering Spain?"}'
+```
+
+The reply is JSON:
+
+| Field | Contents |
+|---|---|
+| `status` | `answered`, `live_data`, `not_covered` or `rejected`, as in the table above |
+| `answer` | The answer, or empty unless the status is `answered` |
+| `message` | A warning, or the reason there is no answer |
+| `sources` | Each citation's title, link, licence, retrieval date and a snippet |
+| `model` | The model that replied, or empty if it wasn't asked |
+
+- **Refusals return HTTP 200.** A refusal is a correct result, not a server error, so check `status`.
+- **It only works on your own computer.** There is no login, so other machines can't reach it.
+- **It answers one question at a time.** Others wait their turn.
+
+Added in [PR 69](https://github.com/leonarduk/RagAndNoBull/pull/69).
 
 ## Design choices
 
@@ -56,14 +100,14 @@ A citation shows where a claim is said to come from, not that the source support
 - **Too general:** in an extra test, "Do I need a visa for Spain?" got a rule for British citizens applied to all "other nationals".
 - **Missing condition:** an answer about EU family members left out that they need the right residence documents.
 - **Should have declined:** it answered "No" to a question about passport lanes that the sources don't cover.
+- **Wrong detail:** after the conflict rule was added, an answer about Portugal said a passport issued over 10 years ago "could still be valid". It can't be used for entry.
 - **Declined too soon:** it said "not covered" to a question the sources do help with.
 
 So treat answers as drafts and open the source before relying on one, especially for travel rules.
 
 ## Not built yet
 
-- **Answer evals:** measuring whether sources support the answers, and how often questions are wrongly answered or refused. No answer scores exist yet.
-- **A web endpoint:** `ask` works only from the command line for now.
+- **Answer evals:** measuring whether the sources support the answers. No scores for that exist yet. How often questions are wrongly answered or refused is covered by the [[Refusal eval]].
 
 ## Where the code is
 
@@ -71,5 +115,6 @@ So treat answers as drafts and open the source before relying on one, especially
 |---|---|
 | `app/answer.py` | Builds the prompt and checks the reply |
 | `app/providers.py` | Calls the model |
-| `app/cli.py` | The `ask` command |
+| `app/cli.py` | The `ask` and `serve` commands |
+| `app/api.py` | The HTTP endpoint |
 | `tests/test_answer.py` | Offline tests, using a scripted stand-in for the model |

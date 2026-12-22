@@ -8,3 +8,5 @@ Welcome to the RagAndNoBull wiki!
 - [[Cited answers]]: how the answer is written, cited and checked
 - [[Refusals]]: how it decides not to answer
 - [[Retrieval eval]]: how we measure whether search finds the right passages
+- [[Refusal eval]]: how we measure whether it declines the right questions
+- [[The maths]]: cosine similarity and confidence intervals, with worked examples

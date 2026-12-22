@@ -48,7 +48,7 @@ The text is cut into chunks of up to 800 characters, each overlapping the one be
 
 ### 6. Turn chunks into vectors
 
-An embedding model turns each chunk into a list of numbers that represents its meaning, so text about similar things gets similar numbers. The default, `nomic-embed-text`, expects a label on its input, so chunks are sent as `search_document: ...` and questions as `search_query: ...`.
+An embedding model turns each chunk into a list of numbers that represents its meaning, so text about similar things gets similar numbers. [[The maths]] shows how two of these are compared. The default, `nomic-embed-text`, expects a label on its input, so chunks are sent as `search_document: ...` and questions as `search_query: ...`.
 
 ### 7. Store them
 
