@@ -56,6 +56,9 @@ python -m app ask travel "At what amount must cash be declared when entering Spa
 - [[Retrieval eval]]: does search find the right passages?
 - [[Refusal eval]]: does it decline the right questions?
 
+**4. Use live data**
+- [[Live lookups]]: train times and weather for an AI assistant
+
 **Reference**
 - [[The maths]]: cosine similarity and confidence intervals, with worked examples
 - [Decisions](https://github.com/leonarduk/RagAndNoBull/blob/main/DECISIONS.md): what was chosen, and why

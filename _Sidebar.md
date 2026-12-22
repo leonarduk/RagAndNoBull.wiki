@@ -14,5 +14,8 @@
 - [[Retrieval eval]]
 - [[Refusal eval]]
 
+**4. Use live data**
+- [[Live lookups]]
+
 **Reference**
 - [[The maths]]
