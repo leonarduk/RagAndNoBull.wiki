@@ -28,7 +28,11 @@ Some of these replace top-k. Others change how chunks are scored, or run before 
 
 ### Why this project starts with top-k
 
-It is the simplest baseline, so later changes can be measured against it. Hybrid search and reranking are possible later experiments, and each should earn its place by improving the eval.
+It is the simplest baseline, so later changes can be measured against it. Anything added has to earn its place by improving the eval.
+
+**Hybrid search didn't.** The third Week 2 experiment merged keyword search (BM25) into the vector search. At k=5, questions with every passage found went from 24 to 20 of 29, which is no clear effect but no gain either. BM25 rewards rare words, and in these formal pages everyday question words are rare too: in "My train was 90 minutes late. What compensation can I claim?", "my" outweighs "compensation". It is off by default. To try it, set `hybrid: true` under `search` in `config.yaml`. See the [results](https://github.com/leonarduk/RagAndNoBull#week-2-experiments).
+
+Reranking is still to be tried.
 
 A threshold alone looks unlikely to handle refusals. In a first debug run with `nomic-embed-text`, a question the sources can't answer had a best score of 0.747, higher than the 0.730 for one they can.
 
