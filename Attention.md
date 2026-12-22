@@ -118,7 +118,7 @@ Here is `qwen3.5:9b` reading one question's prompt on a laptop GPU, on 22 Decemb
 
 To save memory, a model server sets its own limit, called the context window. On the computer used here, Ollama had set it to 4,096 tokens.
 
-**Going over it gives no error.** With 20 passages, the prompt was too long and its start was dropped. We put a code word in the rules and asked for it back:
+**Going over it used to give no error.** With 20 passages, the prompt was too long and its start was dropped. We put a code word in the rules and asked for it back:
 
 | Passages | Tokens the model received | Did it know the code word? |
 |---|---|---|
@@ -126,7 +126,9 @@ To save memory, a model server sets its own limit, called the context window. On
 | 18 | 3,882 | Yes |
 | 20 | 2,050 | **No** |
 
-The lost part included the rules to use only the sources and to say when they don't cover the question. So "just send more passages" can quietly switch off the safeguards.
+The lost part included the rules to use only the sources and to say when they don't cover the question. So "just send more passages" could quietly switch off the safeguards.
+
+**Now it stops with an error.** With `api: ollama` in `config.yaml`, the project uses Ollama's own API, which can be told to refuse a prompt that is too long. If your `config.yaml` is older than 22 December 2026, add that line under the `ollama` provider. Other servers have their own behaviour, so test yours before sending more passages. Added in [PR 183](https://github.com/leonarduk/RagAndNoBull/pull/183).
 
 ## Does the position of a passage matter?
 

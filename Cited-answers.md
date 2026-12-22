@@ -40,7 +40,7 @@ Questions that need live data are refused first, as described in [[Refusals]]. F
 | **Rejected** | The reply is empty, cites nothing, or cites a source that doesn't exist | An error saying why, without the reply |
 | **Blocked** | The search found text that must stay on this computer, and the answer model is hosted (see [[Ingestion]]) | An error naming the source, and advice to use a local model |
 
-A reply cut off by the model's token limit is also an error, because the missing part could be an important condition.
+A reply cut off by the model's token limit is also an error, because the missing part could be an important condition. So is a prompt too long for Ollama, because cutting it would drop the rules at its start (see [[Attention]]).
 
 ## When sources disagree
 
@@ -79,6 +79,7 @@ The reply is JSON:
 | `message` | A warning, or the reason there is no answer |
 | `sources` | Each citation's title, link, licence, retrieval date and a snippet |
 | `model` | The model that replied, or empty if it wasn't asked |
+| `trace_id` | The id of this question's trace, or empty if tracing is off (see [[Tracing]]) |
 
 - **Refusals return HTTP 200.** A refusal is a correct result, not a server error, so check `status`.
 - **It only works on your own computer.** There is no login, so other machines can't reach it.
