@@ -63,6 +63,8 @@ Every run is saved, so a change can be compared with the run before it, question
 python -m evals.compare <before.json> <after.json> -k 5 10
 ```
 
+Runs with different chunk sizes need a fairer test, because five small chunks hold less text than five large ones. Add `--characters 4000` to both commands to score the chunks that fit in 4,000 characters instead.
+
 It lists the questions that got better and worse, and works out how likely a split like that is by chance (an exact sign test). At least six questions must change, all in the same direction, before it says "clear effect". It works for the [[Refusal eval]] too, and refuses to compare runs made on different pages or questions.
 
 ## What changed

@@ -43,6 +43,7 @@ The text is cut into chunks of up to 800 characters, each overlapping the one be
 
 - **Why split?** A whole page covers too many topics for one vector to describe well, and an answer should cite a specific passage.
 - **Why overlap?** So a sentence at a boundary is less likely to be cut in half.
+- **Why 800 and 100?** The second Week 2 experiment tried 400/50, 1200/150 and 800/200, and none did better. Smaller chunks split more rules in two, larger ones leave less room for a second page, and more overlap repeats the same text. See the [results](https://github.com/leonarduk/RagAndNoBull#week-2-experiments).
 - Cuts are made at spaces, so words stay whole.
 - Each chunk remembers its start and end position in the page. The [[Retrieval eval]] uses this to check which passages were found.
 
@@ -77,7 +78,7 @@ Each chunk becomes one row in a SQLite file on your computer, `data/travel/index
 
 ## Known gaps
 
-- **Fixed-size chunks ignore meaning.** A rule can still be split across two chunks. Testing other sizes is a planned experiment.
+- **Fixed-size chunks ignore meaning.** A rule can still be split across two chunks. With the current size, 37 of the 43 passages the golden questions need stay whole.
 - **Only the chunk's own text is embedded.** The page title isn't included, so near-identical rules for Spain and Portugal can be hard to tell apart. Adding the title and headings was the first Week 2 experiment. It ranked the right country higher but crowded out other useful pages, with no clear effect overall, so it stays off. Set `add_headings: true` in `config.yaml` to try it. See the [results](https://github.com/leonarduk/RagAndNoBull#week-2-experiments).
 - **Pages built by scripts don't work.** If the content only appears after JavaScript runs, there is little or no text to index.
 - **Removed sources stay in the index.** Deleting a page from `sources.yaml` doesn't delete its chunks. Delete the index file and ingest again.
