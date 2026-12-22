@@ -3,19 +3,19 @@ This is the whole process, from public web pages to a cited answer or a refusal.
 ```mermaid
 flowchart TD
     subgraph prepare["1. Prepare"]
-        sources["List of pages"] --> fetch["Download"]
-        fetch --> chunk["Split into chunks"]
-        chunk --> embed["Turn into vectors"]
+        sources["Page list"] --> fetch["Download"]
+        fetch --> chunk["Make chunks"]
+        chunk --> embed["Make vectors"]
         embed --> index[("Index")]
     end
 
     subgraph answer["2. Answer"]
         question(["Question"]) --> live{{"Live data?"}}
-        live -- no --> search["Find 10 chunks"]
+        live -- no --> search["Find chunks"]
         search --> relevant{{"Close enough?"}}
         relevant -- yes --> model["Write answer"]
         model --> covered{{"Covered?"}}
-        covered -- yes --> check{{"Citations valid?"}}
+        covered -- yes --> check{{"Citations OK?"}}
         check -- yes --> cited(["Cited answer"])
         live -- yes --> refused(["Refusal"])
         relevant -- no --> refused
@@ -24,13 +24,15 @@ flowchart TD
     end
 
     subgraph measure["3. Measure"]
-        golden["Golden questions"] --> reval["Test the search"]
-        golden --> feval["Test the refusals"]
+        golden["Golden set"] --> reval["Test search"]
+        golden --> feval["Test refusals"]
         reval --> scores(["Scores"])
         feval --> scores
     end
 
     index --> search
+    cited ~~~ golden
+    rejected ~~~ golden
 
     click sources "https://github.com/leonarduk/RagAndNoBull/wiki/Ingestion"
     click fetch "https://github.com/leonarduk/RagAndNoBull/wiki/Ingestion"
