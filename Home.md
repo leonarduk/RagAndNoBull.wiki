@@ -62,6 +62,9 @@ python -m app ask travel "At what amount must cash be declared when entering Spa
 - [[Live lookups]]: train times and weather for an AI assistant
 - [[Trip agent]]: checks a trip for you, and asks before it saves anything
 
+**5. See what happened**
+- [[Tracing]]: the steps, timings and chunks behind each answer or refusal, without storing the question or answer
+
 **Reference**
 - [[The maths]]: cosine similarity and confidence intervals, with worked examples
 - [[Attention]]: how the answer model reads the passages, and why more of them cost more

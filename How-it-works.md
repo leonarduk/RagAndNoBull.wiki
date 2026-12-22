@@ -21,6 +21,9 @@ flowchart TD
         relevant -- no --> refused
         covered -- no --> refused
         check -- no --> rejected(["Error"])
+        cited -.-> trace[("Trace")]
+        refused -.-> trace
+        rejected -.-> trace
     end
 
     subgraph measure["3. Measure"]
@@ -33,8 +36,7 @@ flowchart TD
     end
 
     index --> search
-    cited ~~~ golden
-    rejected ~~~ golden
+    trace ~~~ golden
 
     click sources "https://github.com/leonarduk/RagAndNoBull/wiki/Ingestion"
     click fetch "https://github.com/leonarduk/RagAndNoBull/wiki/Ingestion"
@@ -51,6 +53,7 @@ flowchart TD
     click cited "https://github.com/leonarduk/RagAndNoBull/wiki/Cited-answers"
     click refused "https://github.com/leonarduk/RagAndNoBull/wiki/Refusals"
     click rejected "https://github.com/leonarduk/RagAndNoBull/wiki/Cited-answers"
+    click trace "https://github.com/leonarduk/RagAndNoBull/wiki/Tracing"
     click golden "https://github.com/leonarduk/RagAndNoBull/wiki/Retrieval-eval"
     click reval "https://github.com/leonarduk/RagAndNoBull/wiki/Retrieval-eval"
     click feval "https://github.com/leonarduk/RagAndNoBull/wiki/Refusal-eval"
@@ -76,6 +79,7 @@ flowchart TD
 | **Write the answer** | The model answers from numbered sources only, or says they don't cover the question | [[Cited answers]] |
 | **Check the citations** | A reply that cites nothing, or a source it wasn't given, is thrown away | [[Cited answers]] |
 | **Show the result** | The answer appears with links and retrieval dates, plus a warning if it mixes official and community-written sources | [[Cited answers]] |
+| **Save a trace** | The steps, timings and chunks used are kept on this computer for 30 days, without the question or answer | [[Tracing]] |
 
 To try it, run `python -m app ask travel "your question"`, or start the `/ask` endpoint with `python -m app serve travel`.
 

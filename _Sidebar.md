@@ -20,6 +20,9 @@
 - [[Live lookups]]
 - [[Trip agent]]
 
+**5. See what happened**
+- [[Tracing]]
+
 **Reference**
 - [[The maths]]
 - [[Attention]]
