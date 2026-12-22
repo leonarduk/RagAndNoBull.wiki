@@ -49,6 +49,7 @@ python -m app ask travel "At what amount must cash be declared when entering Spa
 
 **2. Answer a question**
 - [[Top-k retrieval]]: how a question finds its matching passages
+- [[Reranking]]: a second look at the search results, off by default
 - [[Cited answers]]: how the answer is written, cited and checked
 - [[Refusals]]: how it decides not to answer
 

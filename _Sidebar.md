@@ -7,6 +7,7 @@
 
 **2. Answer**
 - [[Top-k retrieval]]
+- [[Reranking]]
 - [[Cited answers]]
 - [[Refusals]]
 
