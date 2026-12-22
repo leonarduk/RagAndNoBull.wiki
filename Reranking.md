@@ -105,7 +105,7 @@ Set `rerank: 0` to turn it off again.
 - **Speed depends on the hardware.** Scoring 20 chunks took about 0.25 seconds on a laptop GPU and about 5 seconds on its processor.
 - **Memory is tight.** With the answer model loaded too, it used 7.5 of 8 GB of GPU memory.
 - **Results vary slightly by hardware.** At the top 5, the processor scored 24/29 and the GPU 25/29. The top 3 was the same on both.
-- **Using it together with hybrid search is untested in the evals.** With both on, the relevance cut-off looks at the extra chunks too, so it can let through a question it would otherwise refuse.
+- **Using it together with hybrid search is untested in the evals.**
 
 ## Check your understanding
 
