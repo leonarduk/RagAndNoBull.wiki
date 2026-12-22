@@ -22,7 +22,7 @@ Results from 22 December 2026, on 38 development questions:
 | Refused a question it should refuse | 7 of 9 |
 | Wrongly refused a question it could answer | 1 of 29 |
 
-These are small samples, so treat them as a starting point. **There are no published scores yet for whether the answers are right** (the [[Answer eval]] is built, and its marking is being checked), so open the source before relying on one. The [README](https://github.com/leonarduk/RagAndNoBull#results) has the full results.
+These are small samples, so treat them as a starting point. **The first scores for whether the answers are right are provisional:** a second model marked 20 of 29 correct, and no person has checked its marking (see [[Answer eval]]). So open the source before relying on one. The [README](https://github.com/leonarduk/RagAndNoBull#results) has the full results.
 
 ## Try it
 

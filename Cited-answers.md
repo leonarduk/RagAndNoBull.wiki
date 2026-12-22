@@ -109,7 +109,7 @@ So treat answers as drafts and open the source before relying on one, especially
 ## How it is measured
 
 - **[[Refusal eval]]:** how often questions are wrongly answered or refused.
-- **[[Answer eval]]:** whether answers are right and their sources support them. There are no published scores yet.
+- **[[Answer eval]]:** whether answers are right and their sources support them. The first scores are provisional.
 
 ## Where the code is
 

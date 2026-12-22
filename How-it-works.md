@@ -89,4 +89,4 @@ To try it, run `python -m app ask travel "your question"`, or start the `/ask` e
 
 All three report 95% intervals, explained in [[The maths]].
 
-**No published scores yet:** the answer eval is built, but a person is checking its marking first.
+**Provisional scores:** a second model marks the answers, and no person has checked its marking of the first run yet.

@@ -2,7 +2,7 @@
 
 The answer eval tests whether the answers are right, and whether their sources back them up. The [[Retrieval eval]] and [[Refusal eval]] can't tell you either.
 
-**There are no published scores yet.** A second model does the marking, and it can be wrong. The project's owner is checking 30 of its verdicts by hand first.
+**The first scores are provisional.** In the run of 22 December 2026, 20 of the 29 questions with an answer were marked correct, and 20 of 30 answers fully supported by their sources. A second model did the marking, and no person has checked it. The [README](https://github.com/leonarduk/RagAndNoBull#results) has the full results.
 
 ## Try it
 
@@ -55,10 +55,10 @@ The scoring is strict:
 
 ## Can you trust the judge?
 
-Not without checking. A judge can misread a source, or be too strict or too lenient. These steps reduce the risk:
+Not without checking. A judge can misread a source, or be too strict or too lenient. In the first run it marked an answer correct that gave a passport rule wrongly, though the support check caught it. These steps reduce the risk:
 
 - **A different model family.** The example config has Qwen write the answers and DeepSeek mark them, because a model may favour its own style.
-- **Hand checks.** The owner marks 30 answers before seeing the judge's verdict. How often the two agree will be published with the scores.
+- **Hand checks, not done yet.** A person should mark 30 answers before seeing the judge's verdicts, to measure how often they agree. The owner skipped this for the first run. Claude, the AI assistant that helped build this, read the 30 replies instead, and the [README](https://github.com/leonarduk/RagAndNoBull#results) lists where it disagreed. That is one model reviewing another, so it doesn't replace a person.
 - **Failures are counted.** If the judge returns no usable verdict after two tries, that check is left out of the scores and reported.
 
 ## Questions it skips
@@ -70,7 +70,7 @@ Two sources, both Renfe luggage pages, may not be sent to a model on another com
 ## Known limits
 
 - **It only knows what the notes say.** If the owner's expected answer is wrong or incomplete, so is the mark.
-- **Few questions.** The intervals will be wide, as they are for the other evals.
+- **Few questions.** The intervals are wide, as they are for the other evals.
 - **Runs can differ.** The judge may mark the same answer differently another time.
 - **The saved results stay private.** They can quote restricted pages, so Git ignores them.
 
