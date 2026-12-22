@@ -2,37 +2,35 @@ This is the whole process, from public web pages to a cited answer or a refusal.
 
 ```mermaid
 flowchart TD
-    subgraph prepare["1. Prepare, once per set of pages"]
-        sources["List of public pages<br/>sources.yaml"] --> fetch["Download and record<br/>the retrieval date"]
-        fetch --> chunk["Convert to text and<br/>split into chunks"]
-        chunk --> embed["Turn chunks<br/>into vectors"]
-        embed --> index[("Index<br/>442 chunks")]
+    subgraph prepare["1. Prepare"]
+        sources["List of pages"] --> fetch["Download"]
+        fetch --> chunk["Split into chunks"]
+        chunk --> embed["Turn into vectors"]
+        embed --> index[("Index")]
     end
 
-    subgraph answer["2. Answer, for every question"]
-        question(["Question from ask<br/>or POST /ask"]) --> live{"Needs live data?"}
-        live -- no --> search["Find the 10<br/>closest chunks"]
-        search --> relevant{"Close enough?"}
-        relevant -- yes --> model["Model writes an answer<br/>from numbered sources"]
-        model --> covered{"Do the sources<br/>answer it?"}
-        covered -- yes --> check{"Citations valid?"}
-        check -- yes --> cited(["Answer with sources,<br/>dates and any warning"])
+    subgraph answer["2. Answer"]
+        question(["Question"]) --> live{{"Live data?"}}
+        live -- no --> search["Find 10 chunks"]
+        search --> relevant{{"Close enough?"}}
+        relevant -- yes --> model["Write answer"]
+        model --> covered{{"Covered?"}}
+        covered -- yes --> check{{"Citations valid?"}}
+        check -- yes --> cited(["Cited answer"])
         live -- yes --> refused(["Refusal"])
         relevant -- no --> refused
         covered -- no --> refused
-        check -- no --> rejected(["Error: no<br/>supported answer"])
+        check -- no --> rejected(["Error"])
     end
 
-    subgraph measure["3. Measure, after a change"]
-        golden["Golden questions<br/>checked by hand"] --> reval["Retrieval eval"]
-        golden --> feval["Refusal eval"]
-        reval --> scores(["Scores with<br/>95% intervals"])
+    subgraph measure["3. Measure"]
+        golden["Golden questions"] --> reval["Test the search"]
+        golden --> feval["Test the refusals"]
+        reval --> scores(["Scores"])
         feval --> scores
     end
 
     index --> search
-    search -. tested by .-> reval
-    refused -. tested by .-> feval
 
     click sources "https://github.com/leonarduk/RagAndNoBull/wiki/Ingestion"
     click fetch "https://github.com/leonarduk/RagAndNoBull/wiki/Ingestion"
