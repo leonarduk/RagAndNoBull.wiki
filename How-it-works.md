@@ -26,8 +26,10 @@ flowchart TD
     subgraph measure["3. Measure"]
         golden["Golden set"] --> reval["Test search"]
         golden --> feval["Test refusals"]
+        golden --> aeval["Test answers"]
         reval --> scores(["Scores"])
         feval --> scores
+        aeval --> scores
     end
 
     index --> search
@@ -52,6 +54,7 @@ flowchart TD
     click golden "https://github.com/leonarduk/RagAndNoBull/wiki/Retrieval-eval"
     click reval "https://github.com/leonarduk/RagAndNoBull/wiki/Retrieval-eval"
     click feval "https://github.com/leonarduk/RagAndNoBull/wiki/Refusal-eval"
+    click aeval "https://github.com/leonarduk/RagAndNoBull/wiki/Answer-eval"
     click scores "https://github.com/leonarduk/RagAndNoBull/wiki/The-maths"
 ```
 
@@ -82,7 +85,8 @@ To try it, run `python -m app ask travel "your question"`, or start the `/ask` e
 |---|---|---|---|
 | **Retrieval eval** | Does search find the right passages? | `python -m evals travel` | [[Retrieval eval]] |
 | **Refusal eval** | Does it decline the right questions? | `python -m evals travel refusal` | [[Refusal eval]] |
+| **Answer eval** | Are the answers right, and do the sources support them? | `python -m evals travel answers` | [[Answer eval]] |
 
-Both report 95% intervals, explained in [[The maths]].
+All three report 95% intervals, explained in [[The maths]].
 
-**Not measured yet:** whether the answers themselves are right. Answer evals are planned next.
+**No published scores yet:** the answer eval is built, but a person is checking its marking first.

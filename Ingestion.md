@@ -20,7 +20,7 @@ To try it without a model server, add `--embedder hash` to `ingest`. That builds
 
 ### 1. List the sources
 
-Each topic has its own folder, called a corpus, such as `travel/`. Its `sources.yaml` lists every page with an id, title, URL and licence. Only listed pages are ever used.
+Each topic has its own folder, called a corpus, such as `travel/`. Its `sources.yaml` lists every page with an id, title, URL and licence. Only listed pages are ever used. See [what the licences allow](#licences-and-local-only-sources).
 
 ### 2. Download the pages (`fetch`)
 
@@ -68,6 +68,31 @@ This downloads the model to your computer, once per machine. [Ollama](https://ol
 ### 7. Store them
 
 Each chunk becomes one row in a SQLite file on your computer, `data/travel/index.sqlite`. Git ignores that folder, so the index never goes to GitHub. The row holds the chunk's text, its vector, title, URL, licence, retrieval date, position and the checksum of its page. The 15 travel pages make 442 chunks, and about two thirds of those come from two long Wikivoyage guides.
+
+## Licences and local-only sources
+
+A page being public doesn't mean it can be reused. The licences of all 15 travel pages were checked on 22 December 2026:
+
+| Source | Pages | Licence | Can a demo show its text? |
+|---|---|---|---|
+| GOV.UK | 6 | Open Government Licence v3.0 | Yes, with credit |
+| EU | 5 | CC BY 4.0 | Yes, with credit |
+| Wikivoyage | 2 | CC BY-SA 4.0 | Yes, with credit and under the same licence |
+| Renfe luggage pages | 2 | All rights reserved | No |
+
+This is a reading of the published terms, not legal advice. The [full notes](https://github.com/leonarduk/RagAndNoBull/blob/main/docs/source-licences.md) list the evidence for each page.
+
+The two Renfe pages are marked `local_only: true` in `sources.yaml`. The code then never sends their text to a hosted model, meaning one that isn't certain to run on your own computer:
+
+| Where | What happens with a hosted model |
+|---|---|
+| `ingest` | The page is reported as failed, and the others are still indexed |
+| `ask` | It stops with a message if the search found one of these pages |
+| [[Answer eval]] | Questions that involve these pages are skipped and counted |
+
+With local models, nothing changes. The block was added after the first answer eval run, which had sent seven Renfe extracts to a hosted judge. [Decisions](https://github.com/leonarduk/RagAndNoBull/blob/main/DECISIONS.md) records this.
+
+Renfe's open timetable data is separate. It has its own licence, which allows reuse, and [[Live lookups]] uses it.
 
 ## Design choices
 

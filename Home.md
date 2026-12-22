@@ -22,7 +22,7 @@ Results from 22 December 2026, on 38 development questions:
 | Refused a question it should refuse | 7 of 9 |
 | Wrongly refused a question it could answer | 1 of 29 |
 
-These are small samples, so treat them as a starting point. **Whether the answers themselves are right isn't measured yet**, so open the source before relying on one. The [README](https://github.com/leonarduk/RagAndNoBull#results) has the full results.
+These are small samples, so treat them as a starting point. **There are no published scores yet for whether the answers are right** (the [[Answer eval]] is built, and its marking is being checked), so open the source before relying on one. The [README](https://github.com/leonarduk/RagAndNoBull#results) has the full results.
 
 ## Try it
 
@@ -55,6 +55,7 @@ python -m app ask travel "At what amount must cash be declared when entering Spa
 **3. Measure the results**
 - [[Retrieval eval]]: does search find the right passages?
 - [[Refusal eval]]: does it decline the right questions?
+- [[Answer eval]]: are the answers right, and do the sources support them?
 
 **4. Use live data**
 - [[Live lookups]]: train times and weather for an AI assistant

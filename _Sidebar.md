@@ -13,6 +13,7 @@
 **3. Measure**
 - [[Retrieval eval]]
 - [[Refusal eval]]
+- [[Answer eval]]
 
 **4. Use live data**
 - [[Live lookups]]

@@ -105,9 +105,10 @@ A citation shows where a claim is said to come from, not that the source support
 
 So treat answers as drafts and open the source before relying on one, especially for travel rules.
 
-## Not built yet
+## How it is measured
 
-- **Answer evals:** measuring whether the sources support the answers. No scores for that exist yet. How often questions are wrongly answered or refused is covered by the [[Refusal eval]].
+- **[[Refusal eval]]:** how often questions are wrongly answered or refused.
+- **[[Answer eval]]:** whether answers are right and their sources support them. There are no published scores yet.
 
 ## Where the code is
 

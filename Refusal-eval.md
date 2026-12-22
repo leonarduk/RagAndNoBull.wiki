@@ -2,7 +2,7 @@
 
 The refusal eval tests whether the system declines the questions it should, and still answers the ones it can. [[Refusals]] explains how it decides.
 
-It checks only *whether* a question was answered, not whether the answer is right.
+It checks only *whether* a question was answered, not whether the answer is right. The [[Answer eval]] does that.
 
 ## Try it
 
@@ -69,7 +69,7 @@ The intervals are wide because there are few questions. [[The maths]] explains h
 
 - **The result is probably flattering.** The word list and the relevance cut-off were set with these questions in view. New, held-out questions will be a fairer test.
 - **Few hard cases.** Four of the nine questions that should be refused are caught by the simple live-data word check.
-- **It can't spot a wrong answer.** That needs the answer evals, which aren't built yet.
+- **It can't spot a wrong answer.** That needs the [[Answer eval]].
 
 ## Where the code is
 
