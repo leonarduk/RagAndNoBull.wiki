@@ -78,7 +78,7 @@ Each chunk becomes one row in a SQLite file on your computer, `data/travel/index
 ## Known gaps
 
 - **Fixed-size chunks ignore meaning.** A rule can still be split across two chunks. Testing other sizes is a planned experiment.
-- **Only the chunk's own text is embedded.** The page title isn't included, so near-identical rules for Spain and Portugal can be hard to tell apart. Adding the title is the first planned experiment.
+- **Only the chunk's own text is embedded.** The page title isn't included, so near-identical rules for Spain and Portugal can be hard to tell apart. Adding the title and headings was the first Week 2 experiment. It ranked the right country higher but crowded out other useful pages, with no clear effect overall, so it stays off. Set `add_headings: true` in `config.yaml` to try it. See the [results](https://github.com/leonarduk/RagAndNoBull#week-2-experiments).
 - **Pages built by scripts don't work.** If the content only appears after JavaScript runs, there is little or no text to index.
 - **Removed sources stay in the index.** Deleting a page from `sources.yaml` doesn't delete its chunks. Delete the index file and ingest again.
 

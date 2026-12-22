@@ -55,6 +55,16 @@ The golden set (`travel/golden.csv`) lists questions along with the exact passag
 - Each run records the snapshot, golden set version, provider and embedding model.
 - Detailed results go to the git-ignored `evals/output/` folder, as ids and scores without source text.
 
+## Comparing two runs
+
+Every run is saved, so a change can be compared with the run before it, question by question:
+
+```
+python -m evals.compare <before.json> <after.json> -k 5 10
+```
+
+It lists the questions that got better and worse, and works out how likely a split like that is by chance (an exact sign test). At least six questions must change, all in the same direction, before it says "clear effect". It works for the [[Refusal eval]] too, and refuses to compare runs made on different pages or questions.
+
 ## What changed
 
 - **`evals/retrieval.py` (new):** the scoring and safety checks.
@@ -66,4 +76,3 @@ The golden set (`travel/golden.csv`) lists questions along with the exact passag
 ## Not covered yet
 
 - **Answers:** nothing measures yet whether the written answers are right. Refusals have their own test, the [[Refusal eval]].
-- **Comparing two runs:** each question's result is saved, so this can be added later.
