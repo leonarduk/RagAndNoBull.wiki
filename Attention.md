@@ -163,6 +163,8 @@ print(dict(zip(words, weights.round(3).tolist())), (weights @ values).round(2))
 2. Search and attention both use dot products. What does each one compare, and what is the result used for?
 3. Give two reasons why sending 20 passages could give a worse answer than sending 5.
 
-## What comes next
+## Was it right about this project?
 
-Experiment 5 measures how many passages to send. Now you can predict the trade-off: too few and the rule may be missing, too many and it costs more, competes for attention, and may not fit.
+The trade-off sounds simple: too few passages and the rule may be missing, too many and it costs more, competes for attention, and may not fit. **Predict first:** would 5 passages give more right answers than 10, fewer, or about the same?
+
+The fifth experiment tried it. Five gave 20 right results of 33, against 26 for 10. That is not a clear effect, but it leans towards "fewer", and most of the questions that got worse still had all the evidence they needed. So less text to compete for attention did not mean better answers here. [[Top-k retrieval]] has the numbers and their limits.

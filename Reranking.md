@@ -113,6 +113,6 @@ Set `rerank: 0` to turn it off again.
 2. Reranking put more of the right passages in the top 3, but nothing changed in the top 10. What does that say about when it would be worth turning on?
 3. Seven questions got better and two got worse. Why is that not enough to call it an improvement?
 
-## What comes next
+## Does it help with fewer chunks?
 
-Experiment 5 tests how many chunks to give the answer model. Fewer chunks cost less, and that is where reranking has the best chance of earning its place.
+Not clearly. Fewer chunks looked like reranking's best chance, so the fifth experiment gave the answer model only the best 5 of 20. It got 21 of 33 questions right, against 20 for the first 5 without reranking and 26 for today's 10. None of these differences is clear, so reranking stays off and the answer model still gets 10. [[Top-k retrieval]] has the details.

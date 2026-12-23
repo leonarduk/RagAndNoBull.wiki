@@ -34,6 +34,22 @@ It is the simplest baseline, so later changes can be measured against it. Anythi
 
 **Reranking didn't either, though it looks more promising.** The fourth experiment raised questions with every passage in the top 3 from 17 to 22 of 29, but that could be chance, and refusals got slightly worse. See [[Reranking]].
 
+### Why the answer model gets 10 chunks
+
+`search` shows five results by default, but `ask` gives the answer model 10. The fifth experiment tested whether five would do, on 33 development questions where the whole reply could be checked:
+
+| | 10 (today) | 5 | Best 5 of 20, [reranked](https://github.com/leonarduk/RagAndNoBull/wiki/Reranking) |
+|---|---|---|---|
+| **Right results, run 1 / run 2** | 26 / 25 | 20 / 20 | 21 / 21 |
+| Compared with 10, run 1 | | 2 better, 8 worse | 2 better, 7 worse |
+| Seconds per answer (median), run 1 / run 2 | 3.7 / 3.4 | 2.6 / 2.5 | 3.2 / 2.7 |
+
+**The rule fixed beforehand calls this no clear effect, so 10 stays.** A 2 to 8 split, or one more uneven, happens about 11% of the time by luck, and this project asks for less than 5%. That doesn't prove the two are equal: the counts lean against five.
+
+**Missing evidence was not the main cause.** Of the eight questions that got worse, only one had lost a passage marked as needed. The others still had all of theirs and got worse anyway. One reply said that strikes by rail staff rule out compensation, when its source says the opposite. The test can't show why.
+
+**How far to trust it:** only Claude marked the replies, it could sometimes tell which setting wrote them, and at least three of the marks against five are judgement calls. Counting those three as right gives five a score of 23, still below 26. See the [results](https://github.com/leonarduk/RagAndNoBull#week-2-experiments).
+
 A threshold alone looks unlikely to handle refusals. In a first debug run with `nomic-embed-text`, a question the sources can't answer had a best score of 0.747, higher than the 0.730 for one they can.
 
 ## Try it

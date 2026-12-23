@@ -69,7 +69,7 @@ The intervals are wide because there are few questions. [[The maths]] explains h
 
 - **The result is probably flattering.** The word list and the relevance cut-off were set with these questions in view. New, held-out questions will be a fairer test.
 - **Few hard cases.** Four of the nine questions that should be refused are caught by the simple live-data word check.
-- **It can't spot a wrong answer.** That needs the [[Answer eval]].
+- **It can't spot a wrong answer.** That needs the [[Answer eval]]. In the fifth experiment, giving the model 5 passages instead of 10 raised this score from 35 to 37 of 38, while right results fell from 26 to 20 of 33. Part of the gain was Q20, which got an answer at last, but a wrong one. See [[Top-k retrieval]].
 
 ## Where the code is
 
